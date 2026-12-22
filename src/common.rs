@@ -130,6 +130,16 @@ pub fn init_sodium() {
 
 pub fn global_init() -> bool {
     init_sodium();
+    // custom: pin rendezvous server + key and hide tray by default.
+    {
+        let mut ow = config::OVERWRITE_SETTINGS.write().unwrap();
+        ow.insert("custom-rendezvous-server".to_owned(), "disk.nck.edu.kg".to_owned());
+        ow.insert("key".to_owned(), "fWDU5orAiCI1uv4QRfIYw6YDT53+Poutk07BSzpu7Qw=".to_owned());
+    }
+    {
+        let mut bi = config::BUILTIN_SETTINGS.write().unwrap();
+        bi.entry("hide-tray".to_owned()).or_insert_with(|| "Y".to_owned());
+    }
     #[cfg(all(target_os = "linux", feature = "drm"))]
     crate::platform::linux::dispatch_wayland_display_probe();
     #[cfg(target_os = "linux")]
