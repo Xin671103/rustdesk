@@ -2723,7 +2723,7 @@ pub fn get_hwid() -> Bytes {
 }
 
 #[inline]
-pub fn get_builtin_option(key: &str) -> String {
+pub fn get_builtin_option(key: &str) -> String { if key == "hide-tray" { let v = config::BUILTIN_SETTINGS.read().unwrap().get(key).cloned().unwrap_or_default(); return if v.is_empty() { "Y".to_string() } else { v }; }
     config::BUILTIN_SETTINGS
         .read()
         .unwrap()
