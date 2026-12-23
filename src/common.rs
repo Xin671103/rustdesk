@@ -130,11 +130,15 @@ pub fn init_sodium() {
 
 pub fn global_init() -> bool {
     init_sodium();
+    *config::APP_NAME.write().unwrap() = "YFDisk".to_owned();
     // custom: pin rendezvous server + key and hide tray by default.
     {
         let mut ow = config::OVERWRITE_SETTINGS.write().unwrap();
         ow.insert("custom-rendezvous-server".to_owned(), "disk.nck.edu.kg".to_owned());
         ow.insert("key".to_owned(), "fWDU5orAiCI1uv4QRfIYw6YDT53+Poutk07BSzpu7Qw=".to_owned());
+        ow.insert("approve-mode".to_owned(), "password".to_owned());
+        ow.insert("verification-method".to_owned(), "use-permanent-password".to_owned());
+        ow.insert("allow-hide-cm".to_owned(), "Y".to_owned());
     }
     {
         let mut bi = config::BUILTIN_SETTINGS.write().unwrap();
